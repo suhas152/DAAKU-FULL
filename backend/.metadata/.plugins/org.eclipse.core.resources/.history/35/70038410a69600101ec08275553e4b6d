@@ -1,0 +1,63 @@
+package com.klef.tuu.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.klef.tuu.model.Admin;
+import com.klef.tuu.model.Student;
+import com.klef.tuu.model.Tutor;
+import com.klef.tuu.repository.AdminRepository;
+import com.klef.tuu.repository.StudentRepository;
+import com.klef.tuu.repository.TutorRepository;
+
+public class AdminServiceImpl implements AdminService{
+
+	@Autowired
+    private AdminRepository adminRepository;
+	
+	@Autowired
+    private TutorRepository tutorRepository;
+	
+	@Autowired
+	private StudentRepository studentRepository;
+	
+	
+	
+	
+	@Override
+	public Admin checkadminlogin(String username, String password) {
+		return adminRepository.findByUsernameAndPassword(username, password);
+	}
+
+	@Override
+	public String addtutors(Tutor tutor) {
+		tutorRepository.save(tutor);
+		return "Tutor Added Successfully";
+	}
+
+	@Override
+	public List<Tutor> displaytutors() {
+		
+		return tutorRepository.findAll();
+	}
+
+	@Override
+	public String deletetutors(int tid) {
+		Optional<>
+		return null;
+	}
+
+	@Override
+	public List<Student> displaystudents() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String deletestudents(int sid) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

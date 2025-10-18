@@ -1,0 +1,37 @@
+package com.klef.tuu.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.klef.tuu.model.Student;
+import com.klef.tuu.repository.StudentRepository;
+
+public class StudentServiceImpl implements StudentService{
+
+	@Autowired
+	private StudentRepository studentRepository;
+	
+	@Override
+	public String studentregistration(Student student) {
+		studentRepository.save(student);
+		return "Student Registered successfully..";
+	}
+
+	@Override
+	public Student checkstudentlogin(String username, String password) {
+		return studentRepository.findByUsernameAndPassword(username, password);
+		return null;
+	}
+
+	@Override
+	public String studentupdateprofile(Student student) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Student getStudentById(int sid) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

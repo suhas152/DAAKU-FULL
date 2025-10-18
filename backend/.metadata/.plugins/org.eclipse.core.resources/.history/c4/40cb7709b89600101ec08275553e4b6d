@@ -1,0 +1,63 @@
+package com.klef.tuu.service;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.klef.tuu.model.Student;
+import com.klef.tuu.repository.StudentRepository;
+
+public class StudentServiceImpl implements StudentService{
+
+	@Autowired
+	private StudentRepository studentRepository;
+	
+	@Override
+	public String studentregistration(Student student) {
+		studentRepository.save(student);
+		return "Student Registered successfully..";
+	}
+
+	@Override
+	public Student checkstudentlogin(String username, String password) {
+		return studentRepository.findByUsernameAndPassword(username, password);
+		
+	}
+
+	@Override
+	public String studentupdateprofile(Student student) {
+Optional<Student> object	= studentRepository.findById(student.getS_id());
+		
+		String msg = null;
+			  
+			  if(object.isPresent())
+			  {
+				  Student c = object.get();
+				  
+				  c.setName(student.getName());
+				  c.setAge(student.getAge());
+				  c.setAddress(student.getAddress());
+				  c.setEmail(student.getEmail());
+				  c.setPassword(student.getPassword());
+				  c.setEmail(student.getEmail());
+				  c.setGender(student.getGender());
+				  c.setUsername(student.getUsername());
+				  
+				  studentRepository.save(student);
+				  
+				  msg = "Studnet Profile Updated Successfully";
+			  }
+			  else
+			  {
+				  msg = "Student ID Not Found to Update";
+			  }
+			  return msg;
+	}
+
+	@Override
+	public Student getStudentById(int sid) {
+		
+		return studentRepository;
+	}
+
+}

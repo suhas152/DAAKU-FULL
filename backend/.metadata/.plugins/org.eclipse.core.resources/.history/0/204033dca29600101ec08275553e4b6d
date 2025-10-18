@@ -1,0 +1,34 @@
+package com.klef.tuu.model;import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="tutor_table")
+public class Tutor {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="tutor_id")
+    private int id;
+    @Column(length = 50,nullable = false)
+    private String name;
+    @Column(length = 10,nullable = false)
+    private String gender;
+    @Column(length = 20,nullable = false)
+    private String dob;
+    @Column(length = 50,nullable = false,unique=true)
+    private String email;
+    @Column(length = 50,nullable = false,unique=true)
+    private String username;
+    @Column(length = 50,nullable = false)
+    private String password;
+    @Column(length = 20,nullable = false,unique=true)
+    private String mobileno;
+    @Column(length = 50,nullable = false)
+    private String tutor_name;
+    @Column(length = 50,nullable = false)
+    private String tutor_location;
+	
+}

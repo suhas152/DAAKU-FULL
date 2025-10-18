@@ -1,0 +1,33 @@
+package com.klef.tuu.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="student_table")
+public class Student {
+	@Id
+	@Column(length=10)
+	private int s_id;
+	
+	private String username;
+	
+	private String password;
+	
+	private String ph_no;
+	
+	private int age;
+	
+	private String name;
+	
+	private String address;
+	
+	private String Gender;
+	
+	
+	
+	
+
+}

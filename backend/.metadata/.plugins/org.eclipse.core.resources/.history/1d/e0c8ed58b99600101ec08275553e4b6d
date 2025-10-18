@@ -1,0 +1,11 @@
+package com.klef.tuu.service;
+
+import com.klef.tuu.model.Tutor;
+
+public interface TutorService {
+	public Tutor checktutorlogin(String username, String password);
+	public String addevent();
+
+	public Tutor getTutorById(int tid);
+
+}

@@ -1,0 +1,17 @@
+package com.klef.tuu.service;
+
+import java.util.List;
+
+import com.klef.tuu.model.Admin;
+import com.klef.tuu.model.Tutor;
+
+public interface AdminService {
+	 public Admin checkadminlogin(String username,String password);
+	  
+	  public String addeventmanager(Tutor manager);
+	  public List<Tutor> displayTutors();
+	  public String deletemanager(int mid);
+	  
+	  public List<Customer> displayStudents();
+	  public String deletecustomer(int cid);
+}

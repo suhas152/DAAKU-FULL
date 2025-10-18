@@ -1,0 +1,20 @@
+package com.klef.tuu.repository;
+
+import com.klef.tuu.model.Booking;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface BookingRepository extends JpaRepository<Booking, Integer> {
+
+    @Query("SELECT b FROM Booking b WHERE b.student.s_id = :studentId")
+    List<Booking> findByStudentId(@Param("studentId") int studentId);
+
+    // This method name is likely correct, but let's confirm the ID field name in your Tutor model.
+    // Assuming the field is `id`, this method name is fine.
+    List<Booking> findByTutor_Id(int tutorId); 
+}
